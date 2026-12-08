@@ -724,6 +724,23 @@
         }
       },
       {
+        "id": "product-blueberry-chardonnay-jam",
+        "slug": "blueberry-chardonnay-jam",
+        "status": "published",
+        "data": {
+          "name": "Blueberry Chardonnay",
+          "price": 7,
+          "preorder": true,
+          "preorder_closes": "2026-12-21T04:59:00.000Z",
+          "category": "regular",
+          "kind": "jam",
+          "description": "Plump blueberries cooked down with a splash of chardonnay in small batches. Deep and jammy with a bright, crisp finish — lovely on toast, with soft cheeses, or on a holiday cheese board.",
+          "ingredients": "Blueberries, sugar, lemon juice, chardonnay, pectin.",
+          "storage": "Good for 6 months in the refrigerator or 1 year in the freezer.",
+          "sort_order": 85
+        }
+      },
+      {
         "id": "product-pumpkin-bread",
         "slug": "pumpkin-bread",
         "status": "published",
