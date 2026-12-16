@@ -2,15 +2,18 @@ import handler, { createScheduledHandler, PluginBridge } from '@emdash-cms/cloud
 
 export { PluginBridge };
 
-// The canonical address is jamn-good.com; send www visitors there.
+// The canonical address is https://jamn-good.com; send every public variant there in one hop.
 const CANONICAL_HOST = 'jamn-good.com';
 
 export default {
   ...handler,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.hostname === `www.${CANONICAL_HOST}`) {
+    const publicHost = url.hostname === CANONICAL_HOST || url.hostname === `www.${CANONICAL_HOST}`;
+    if (publicHost && (url.protocol !== 'https:' || url.hostname !== CANONICAL_HOST)) {
+      url.protocol = 'https:';
       url.hostname = CANONICAL_HOST;
+      url.port = '';
       return Response.redirect(url.toString(), 301);
     }
     const response = await handler.fetch!(request, env, ctx);

@@ -6,7 +6,8 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
-	// Served at jamn-good.com; www redirects there (see src/worker.ts). Wrangler creates the DNS records.
+	// Served at https://jamn-good.com; HTTP and www redirect there (see src/worker.ts).
+	// Wrangler creates the DNS records.
 	"routes": [
 		{
 			"pattern": "jamn-good.com",

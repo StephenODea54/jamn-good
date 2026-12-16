@@ -54,7 +54,7 @@ function toProduct(slug: string, d: Data): Product {
   };
 }
 
-/** A pre-order past its closing time is gone from the site: shop, product page, cart and checkout. */
+/** A pre-order past its closing time is no longer offered in the shop, cart or checkout. */
 const closed = (p: Product) => p.preorder?.closes !== undefined && Date.parse(p.preorder.closes) <= Date.now();
 
 export async function getProducts(): Promise<Product[]> {
@@ -65,7 +65,9 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
   const { entry, error } = await getEmDashEntry('products', slug);
   if (error) throw error;
   const product = entry ? toProduct(entry.id as string, entry.data as Data) : undefined;
-  return product && !closed(product) ? product : undefined;
+  // Keep an expired product's public page available for search engines and returning customers.
+  // It is marked sold out here, while getProducts() still excludes it from every purchasing path.
+  return product && closed(product) ? { ...product, outOfStock: true } : product;
 }
 
 /** Products shown in the homepage row, in their homepage position. */

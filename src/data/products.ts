@@ -16,7 +16,7 @@ export interface Product {
   limited: boolean;
   /** Toggled in EmDash: shows an Out of Stock badge and can't be added to the cart or bought */
   outOfStock: boolean;
-  /** Set for pre-order items. After `closes` (an ISO instant) the product is taken off the site. */
+  /** Set for pre-order items. After `closes` (an ISO instant) it is hidden from sale but its page remains available. */
   preorder?: { closes?: string };
   /** Short tag shown under the price, e.g. "(Limited)" */
   note?: string;

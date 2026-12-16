@@ -147,8 +147,8 @@ Local content lives in `.wrangler/` and is separate from the live site.
 ## Deploying to Cloudflare
 
 Needs a **Workers Paid** plan: the compressed Worker is about 4.7 MB, over the free plan's 3 MB
-limit. The site is served at **jamn-good.com**; `www.jamn-good.com` redirects there. Both are set
-in `wrangler.jsonc`, and Wrangler creates their DNS records.
+limit. The site is served at **https://jamn-good.com**; HTTP and `www.jamn-good.com` redirect
+there. Both hosts are set in `wrangler.jsonc`, and Wrangler creates their DNS records.
 
 1. `pnpm wrangler login`
 2. `pnpm run deploy`. The first deploy also creates the D1 database, R2 bucket and session store.
